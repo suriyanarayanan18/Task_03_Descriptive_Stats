@@ -6,7 +6,7 @@ import seaborn as sns
 sns.set_style("whitegrid")
 
 
-# ---- Load all three datasets ----
+# Load all three datasets 
 print("Loading datasets...")
 ads = pd.read_csv("2024_fb_ads_president_scored_anon.csv", low_memory=False)
 posts = pd.read_csv("2024_fb_posts_president_scored_anon.csv", low_memory=False)
@@ -14,7 +14,7 @@ tweets = pd.read_csv("2024_tw_posts_president_scored_anon.csv", low_memory=False
 print(f"Ads: {len(ads)} rows | Posts: {len(posts)} rows | Tweets: {len(tweets)} rows")
 
 
-# ---- Chart 1: Dataset size comparison ----
+#  Chart 1: Dataset size comparison 
 print("Creating Chart 1: Dataset sizes...")
 
 fig, ax = plt.subplots(figsize=(8, 5))
@@ -36,7 +36,7 @@ plt.close()
 print("  Saved: visualizations/dataset_sizes.png")
 
 
-# ---- Chart 2: Topic comparison across platforms ----
+#  Chart 2: Topic comparison across platforms 
 print("Creating Chart 2: Topic comparison across platforms...")
 
 topic_cols = [c for c in ads.columns if "topic_" in c and "_illuminating" in c]
@@ -69,7 +69,7 @@ plt.close()
 print("  Saved: visualizations/topic_comparison.png")
 
 
-# ---- Chart 3: Facebook Posts engagement by type ----
+#  Chart 3: Facebook Posts engagement by type 
 print("Creating Chart 3: FB Posts engagement by type...")
 
 posts_with_type = posts.dropna(subset=["Type"])
@@ -88,7 +88,7 @@ plt.close()
 print("  Saved: visualizations/fb_engagement_by_type.png")
 
 
-# ---- Chart 4: Twitter engagement distribution ----
+#  Chart 4: Twitter engagement distribution 
 print("Creating Chart 4: Twitter engagement distribution...")
 
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -105,7 +105,7 @@ plt.close()
 print("  Saved: visualizations/twitter_likes_distribution.png")
 
 
-# ---- Chart 5: Message type comparison across platforms ----
+#  Chart 5: Message type comparison across platforms 
 print("Creating Chart 5: Message type comparison...")
 
 msg_cols = ["advocacy_msg_type_illuminating", "issue_msg_type_illuminating",

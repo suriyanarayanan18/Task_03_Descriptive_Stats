@@ -56,7 +56,7 @@ def infer_column_type(col_values):
     return "categorical"
 
 
-# ---- stats functions ----
+# stats functions 
 
 def compute_numeric_stats(col_values):
     numbers = []
@@ -117,7 +117,7 @@ def compute_categorical_stats(col_values):
             "mode": mode_val, "mode_freq": mode_freq, "top_5": most_common}
 
 
-# ---- grouping ----
+#  grouping 
 
 def find_group_columns(columns):
     # look for columns that could be good grouping keys
@@ -174,7 +174,7 @@ def print_section(title):
     print("=" * 65)
 
 
-# ---- main ----
+#  main 
 
 def main():
     if len(sys.argv) < 2:
@@ -188,7 +188,7 @@ def main():
     rows, columns = load_data(filepath)
     print(f"Done. {len(rows)} rows, {len(columns)} columns.\n")
 
-    # ---- dataset overview ----
+    #  dataset overview 
     print_section("DATASET OVERVIEW")
     print(f"Total rows:    {len(rows)}")
     print(f"Total columns: {len(columns)}")
@@ -215,7 +215,7 @@ def main():
         type_map[col] = col_type
         print(f"  {col}: {col_type}")
 
-    # ---- numeric columns ----
+    # numeric columns 
     print_section("NUMERIC COLUMNS")
     for col in columns:
         if type_map[col] == "numeric":
@@ -229,7 +229,7 @@ def main():
             print(f"    Std Dev:  {stats['std_dev']}")
             print(f"    Median:   {stats['median']}")
 
-    # ---- boolean columns ----
+    # boolean columns 
     bool_cols = [c for c in columns if type_map[c] == "boolean"]
     if bool_cols:
         print_section("BOOLEAN COLUMNS (converted to 0/1)")
@@ -244,7 +244,7 @@ def main():
             print(f"    Std Dev:  {stats['std_dev']}")
             print(f"    Median:   {stats['median']}")
 
-    # ---- categorical columns ----
+    # categorical columns 
     print_section("CATEGORICAL / TEXT COLUMNS")
     for col in columns:
         if type_map[col] in ("categorical", "date"):
@@ -261,7 +261,7 @@ def main():
                     val = val[:52] + "..."
                 print(f"      {val}: {freq}")
 
-    # ---- grouped analysis ----
+    # grouped analysis 
     group_cols = find_group_columns(columns)
     if group_cols:
         primary_group = group_cols[0]

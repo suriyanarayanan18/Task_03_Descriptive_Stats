@@ -25,7 +25,7 @@ def main():
     df = pd.read_csv(filepath, low_memory=False)
     print(f"Done. {df.shape[0]} rows, {df.shape[1]} columns.\n")
 
-    # ---- dataset overview ----
+    # dataset overview 
     print("=" * 65)
     print("DATASET OVERVIEW")
     print("=" * 65)
@@ -39,7 +39,7 @@ def main():
     print("-" * 40)
     df.info()
 
-    # ---- missing values ----
+    # missing values 
     print("\n" + "=" * 65)
     print("MISSING VALUES")
     print("=" * 65)
@@ -52,7 +52,7 @@ def main():
         missing_df = pd.DataFrame({"count": missing, "percentage": missing_pct})
         print(missing_df.to_string())
 
-    # ---- summary statistics ----
+    # summary statistics 
     print("\n" + "=" * 65)
     print("SUMMARY STATISTICS - NUMERIC COLUMNS")
     print("=" * 65)
@@ -67,7 +67,7 @@ def main():
     if len(cat_df.columns) > 0:
         print(cat_df.describe().to_string())
 
-    # ---- boolean columns (convert to 0/1) ----
+    # boolean columns (convert to 0/1) 
     bool_cols = df.select_dtypes(include="bool").columns
     if len(bool_cols) > 0:
         print("\n" + "=" * 65)
@@ -83,7 +83,7 @@ def main():
             print(f"    Std Dev:  {round(s.std(ddof=0), 4)}")
             print(f"    Median:   {s.median()}")
 
-    # ---- categorical detail ----
+    #  categorical detail 
     print("\n" + "=" * 65)
     print("CATEGORICAL COLUMNS - DETAILED")
     print("=" * 65)
@@ -99,7 +99,7 @@ def main():
                 val = str(val)[:52] + "..."
             print(f"      {val}: {freq}")
 
-    # ---- grouped analysis ----
+    # grouped analysis 
     group_cols = find_group_columns(df)
     if group_cols:
         primary_group = group_cols[0]

@@ -24,8 +24,7 @@ def main():
     print(f"Loading {filepath}...")
     df = pl.read_csv(filepath, ignore_errors=True)
     print(f"Done. {df.shape[0]} rows, {df.shape[1]} columns.\n")
-
-    # ---- dataset overview ----
+    #  dataset overview 
     print("=" * 65)
     print("DATASET OVERVIEW")
     print("=" * 65)
@@ -36,7 +35,7 @@ def main():
     for col in df.columns:
         print(f"  {col}: {df[col].dtype}")
 
-    # ---- missing values ----
+    #  missing values 
     print("\n" + "=" * 65)
     print("MISSING VALUES")
     print("=" * 65)
@@ -51,13 +50,13 @@ def main():
     if not has_missing:
         print("  No missing values found.")
 
-    # ---- summary statistics ----
+    # summary statistics 
     print("\n" + "=" * 65)
     print("SUMMARY STATISTICS")
     print("=" * 65)
     print(df.describe())
 
-    # ---- numeric columns ----
+    # numeric columns 
     print("\n" + "=" * 65)
     print("NUMERIC COLUMNS - DETAILED")
     print("=" * 65)
@@ -82,7 +81,7 @@ def main():
         print(f"    Std Dev:  {std}")
         print(f"    Median:   {median}")
 
-    # ---- boolean columns ----
+    # boolean columns
     bool_cols = [col for col in df.columns if df[col].dtype == pl.Boolean]
     if bool_cols:
         print("\n" + "=" * 65)
@@ -105,7 +104,7 @@ def main():
             print(f"    Std Dev:  {std}")
             print(f"    Median:   {median}")
 
-    # ---- categorical columns ----
+    # categorical columns 
     print("\n" + "=" * 65)
     print("CATEGORICAL COLUMNS - DETAILED")
     print("=" * 65)
@@ -135,7 +134,7 @@ def main():
                 val = val[:52] + "..."
             print(f"      {val}: {freq}")
 
-    # ---- grouped analysis ----
+    # grouped analysis 
     group_cols = find_group_columns(df)
     if group_cols:
         primary_group = group_cols[0]
